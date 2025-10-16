@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu - Sweet Dreams Bakery</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-container">
+      <div class="logo-section">
+        <img src="logopg.jpeg" alt="Bakery Logo" class="logo-img">
+        <h1 class="logo-text">Sweet Dreams Bakery</h1>
+      </div>
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="menu.html" class="active">Menu</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Menu Hero Section -->
+  <section class="menu-hero container">
+    <h2>Our Delicious Treats</h2>
+    <p>Choose your favorite from our wide variety of freshly baked delights.</p>
+  </section>
+
+  <!-- Category Tabs -->
+  <section class="menu-categories container">
+    <button class="category-btn active">Cakes</button>
+    <button class="category-btn">Cupcakes</button>
+    <button class="category-btn">Pastries</button>
+  </section>
+
+  <!-- Menu Cards -->
+  <section class="menu-cards container">
+    <div class="cards">
+
+      <!-- Cakes -->
+      <div class="card" data-category="cakes">
+        <img src="Chocolate.jpeg" alt="Chocolate Cake">
+        <h3>Chocolate Cake</h3>
+        <p>Rich and moist chocolate cake topped with creamy frosting.</p>
+        <span class="price">Rs.400</span>
+        <a class="btn" href="contact.html">Order Now</a>
+      </div>
+
+      <div class="card" data-category="cakes">
+        <img src="vanilla.jpeg" alt="Vanilla Cake">
+        <h3>Vanilla Cake</h3>
+        <p>Classic vanilla cake with smooth buttercream icing.</p>
+        <span class="price">Rs.350</span>
+        <a class="btn" href="contact.html">Order Now</a>
+      </div>
+
+      <div class="card" data-category="cakes">
+        <img src="kitkat.jpeg" alt="KitKat Cake">
+        <h3>KitKat Cake</h3>
+        <p>Soft Kitkat cake with a hint of chocolate and crunch of kitkat frosting</p>
+        <span class="price">Rs.450</span>
+        <a class="btn" href="contact.html">Order Now</a>
+      </div>
+
+      <div class="card" data-category="cakes">
+        <img src="strawberry1.jpeg" alt="Strawberry Mix">
+        <h3>Strawberry Cake</h3>
+        <p>Fresh strawberry layers with whipped cream and strawberry topping.</p>
+        <span class="price">Rs.480</span>
+        <a class="btn" href="contact.html">Order Now</a>
+      </div>
+
+       <div class="card" data-category="cakes">
+        <img src="customize.jpeg" alt="Customizeable Cake">
+        <h3>Customizable Cake</h3>
+        <p>Customize the according to the customer needs.</p>
+        <span class="price">Rs.500</span>
+        <a class="btn" href="contact.html">Order Now</a>
+      </div>
+
+      
+
+      <div class="card" data-category="cupcakes">
+        <img src="cup.jpeg" alt="Chocolate Cupcake">
+        <h3>Chocolate Cupcake</h3>
+        <p>Chocolate cupcake with rich ganache topping.</p>
+        <span class="price">Rs.90</span>
+        <a class="btn" href="contact.html">Order Now</a>
+      </div>
+
+      <div class="card" data-category="cupcakes">
+        <img src="cupcake.jpeg" alt="Mawa Cupcake">
+        <h3>Mawa Cupcake</h3>
+        <p>Soft Mawa Cupcake with cream frosting.</p>
+        <span class="price">Rs.100</span>
+        <a class="btn" href="contact.html">Order Now</a>
+      </div>
+
+      <!-- Pastries -->
+      <div class="card" data-category="pastries">
+        <img src="choclatejar.jpeg" alt="Chocolate Eclair">
+        <h3>Chocolate Eclair</h3>
+        <p>Flaky pastry in Cups filled with chocolate and Vanilla cream.</p>
+        <span class="price">Rs.120</span>
+        <a class="btn" href="contact.html">Order Now</a>
+      </div>
+
+      <div class="card" data-category="pastries">
+        <img src="pastry.jpeg" alt="Fruit Tart Pastry">
+        <h3>Fruit Tart Pastry</h3>
+        <p>Crispy tart filled with rose insance and vanilla.</p>
+        <span class="price">Rs.150</span>
+        <a class="btn" href="contact.html">Order Now</a>
+      </div>
+
+      <div class="card" data-category="pastries">
+        <img src="cheesecake.jpeg" alt="Cheese Cake Pastry">
+        <h3>Cheese Cake Pastry</h3>
+        <p>CheeseCake pastry, with crspy crunch and cheese.</p>
+        <span class="price">Rs.90</span>
+        <a class="btn" href="contact.html">Order Now</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>Contact: sweetdreamsbakery@info.com | Phone: 895-778-5642</p>
+      <p>© 2025 Sweet Dreams Bakery</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript for category filtering -->
+  <script>
+    const categoryButtons = document.querySelectorAll('.category-btn');
+    const cards = document.querySelectorAll('.card');
+
+    categoryButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        // Remove active class from all buttons
+        categoryButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+
+        const selectedCategory = button.textContent.toLowerCase();
+
+        cards.forEach(card => {
+          if(selectedCategory === 'cakes') {
+            card.style.display = card.dataset.category === 'cakes' ? 'block' : 'none';
+          } else if(selectedCategory === 'cupcakes') {
+            card.style.display = card.dataset.category === 'cupcakes' ? 'block' : 'none';
+          } else if(selectedCategory === 'pastries') {
+            card.style.display = card.dataset.category === 'pastries' ? 'block' : 'none';
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>

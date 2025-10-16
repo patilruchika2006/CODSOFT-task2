@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gallery - Sweet Dreams Bakery</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-container">
+      <div class="logo-section">
+        <img src="logopg.jpeg" alt="Bakery Logo" class="logo-img">
+        <h1 class="logo-text">Sweet Dreams Bakery</h1>
+      </div>
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="gallery.html" class="active">Gallery</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero container">
+    <h2>Our Sweet Creations 🍰</h2>
+    <p class="tagline">A look at the magic straight from our ovens!</p>
+  </section>
+
+  <!-- Gallery Section -->
+  <section class="gallery container">
+    <h3 class="gallery-title">Cake , CupCake & Pastry Showcase</h3>
+    <div class="gallery-grid">
+      <div class="gallery-item"><img src="main.jpeg" alt="Rasmalai Cake"></div>
+      <div class="gallery-item"><img src="kitkat.jpeg" alt="Kitkat Cake"></div>
+      <div class="gallery-item"><img src="Chocolate.jpeg" alt="Chocolate Cake"></div>
+      <div class="gallery-item"><img src="strawberry1.jpeg" alt="Strawberry Mix"></div>
+      <div class="gallery-item"><img src="pastry.jpeg" alt="Pastry Tray"></div>
+      <div class="gallery-item"><img src="cheesecake.jpeg" alt="CheeseCake Pastry"></div>
+      <div class="gallery-item"><img src="choclatejar.jpeg" alt="Choclate Eclair"></div>
+      <div class="gallery-item"><img src="customize1.jpeg" alt="Customize Cake"></div>
+      <div class="gallery-item"><img src="customize.jpeg" alt="Customize Cake"></div>
+      <div class="gallery-item"><img src="cup.jpeg" alt="Cup Cake"></div>
+      <div class="gallery-item"><img src="gulabj.jpeg" alt="gulabJamun Cake"></div>
+      <div class="gallery-item"><img src="vanilla.jpeg" alt="Vanilla Cake"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>Contact: sweetdreamsbakery@info.com | Phone: 895-778-5642</p>
+      <p>© 2025 Sweet Dreams Bakery</p>
+    </div>
+  </footer>
+
+  <!-- Modal Popup for Gallery -->
+  <div id="imgModal" class="modal">
+    <span class="close" id="closeModal">&times;</span>
+    <img class="modal-content" id="modalImage" alt="">
+    <div id="caption"></div>
+  </div>
+
+  <script>
+    // Modal functionality for images
+    const modal = document.getElementById("imgModal");
+    const modalImg = document.getElementById("modalImage");
+    const caption = document.getElementById("caption");
+    const close = document.getElementById("closeModal");
+
+    document.querySelectorAll(".gallery-item img").forEach(img => {
+      img.addEventListener("click", () => {
+        modal.style.display = "block";
+        modalImg.src = img.src;
+        modalImg.alt = img.alt || '';
+        caption.textContent = img.alt || '';
+        document.body.style.overflow = 'hidden'; // prevent background scroll
+      });
+    });
+
+    close.addEventListener("click", () => {
+      modal.style.display = "none";
+      document.body.style.overflow = '';
+    });
+
+    // click outside image to close
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        modal.style.display = "none";
+        document.body.style.overflow = '';
+      }
+    });
+
+    // close with Escape key
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        modal.style.display = "none";
+        document.body.style.overflow = '';
+      }
+    });
+  </script>
+</body>
+</html>
